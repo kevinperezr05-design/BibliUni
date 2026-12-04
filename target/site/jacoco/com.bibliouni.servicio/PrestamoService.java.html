@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PrestamoService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BiblioUni</a> &gt; <a href="index.source.html" class="el_package">com.bibliouni.servicio</a> &gt; <span class="el_source">PrestamoService.java</span></div><h1>PrestamoService.java</h1><pre class="source lang-java linenums">package com.bibliouni.servicio;
+
+import com.bibliouni.modelo.Material;
+import com.bibliouni.modelo.Prestamo;
+import com.bibliouni.repositorio.MaterialRepository;
+import com.bibliouni.repositorio.PrestamoRepository;
+import org.springframework.stereotype.Service;
+
+@Service
+public class PrestamoService {
+
+    private static final double TARIFA_MULTA_POR_DIA = 2000.0;
+    private static final int LIMITE_PRESTAMOS_ACTIVOS = 3;
+
+    private final PrestamoRepository prestamoRepository;
+    private final MaterialRepository materialRepository;
+
+<span class="fc" id="L18">    public PrestamoService(PrestamoRepository prestamoRepository, MaterialRepository materialRepository) {</span>
+<span class="fc" id="L19">        this.prestamoRepository = prestamoRepository;</span>
+<span class="fc" id="L20">        this.materialRepository = materialRepository;</span>
+<span class="fc" id="L21">    }</span>
+
+    public Prestamo registrarPrestamo(Long usuarioId, Long materialId) {
+<span class="fc" id="L24">        Material material = materialRepository.findById(materialId)</span>
+<span class="pc" id="L25">                .orElseThrow(() -&gt; new IllegalArgumentException(&quot;Material no encontrado&quot;));</span>
+
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (!material.isDisponible()) {</span>
+<span class="fc" id="L28">            throw new IllegalStateException(&quot;El material no está disponible&quot;);</span>
+        }
+
+<span class="fc" id="L31">        validarLimitePrestamosActivos(usuarioId);</span>
+
+<span class="fc" id="L33">        Prestamo prestamo = new Prestamo(null, usuarioId, materialId);</span>
+<span class="fc" id="L34">        return prestamoRepository.save(prestamo);</span>
+    }
+
+    private void validarLimitePrestamosActivos(Long usuarioId) {
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (prestamoRepository.countByUsuarioId(usuarioId) &gt;= LIMITE_PRESTAMOS_ACTIVOS) {</span>
+<span class="fc" id="L39">            throw new IllegalStateException(&quot;El usuario ha alcanzado el límite máximo de 3 préstamos activos&quot;);</span>
+        }
+<span class="fc" id="L41">    }</span>
+
+    public double calcularMulta(int diasRetraso) {
+<span class="fc" id="L44">        validarDiasRetraso(diasRetraso);</span>
+<span class="fc" id="L45">        return diasRetraso * TARIFA_MULTA_POR_DIA;</span>
+    }
+
+    private void validarDiasRetraso(int diasRetraso) {
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        if (diasRetraso &lt; 0) {</span>
+<span class="fc" id="L50">            throw new IllegalArgumentException(&quot;Los días de retraso no pueden ser negativos&quot;);</span>
+        }
+<span class="fc" id="L52">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

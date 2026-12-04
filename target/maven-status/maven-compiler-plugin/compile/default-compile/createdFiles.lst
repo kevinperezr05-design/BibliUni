@@ -1,0 +1,11 @@
+com\bibliouni\controlador\MaterialController.class
+com\bibliouni\modelo\Prestamo.class
+com\bibliouni\servicio\MaterialService.class
+com\bibliouni\modelo\Material.class
+com\bibliouni\BibliUniApplication.class
+com\bibliouni\repositorio\MaterialRepository.class
+com\bibliouni\repositorio\MaterialRepositoryEnMemoria.class
+com\bibliouni\repositorio\PrestamoRepository.class
+com\bibliouni\servicio\PrestamoService.class
+com\bibliouni\controlador\PrestamoController.class
+com\bibliouni\repositorio\PrestamoRepositoryEnMemoria.class

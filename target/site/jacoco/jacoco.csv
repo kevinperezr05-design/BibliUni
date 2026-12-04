@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+BiblioUni,com.bibliouni.controlador,MaterialController,20,125,8,10,3,25,9,8,1,7
+BiblioUni,com.bibliouni.controlador,PrestamoController,26,101,10,10,4,22,11,5,1,5
+BiblioUni,com.bibliouni.repositorio,MaterialRepositoryEnMemoria,54,0,4,0,10,0,5,0,3,0
+BiblioUni,com.bibliouni.repositorio,PrestamoRepositoryEnMemoria,65,0,6,0,14,0,7,0,4,0
+BiblioUni,com.bibliouni.modelo,Prestamo,0,36,0,0,0,16,0,8,0,8
+BiblioUni,com.bibliouni.modelo,Material,0,36,0,0,0,16,0,8,0,8
+BiblioUni,com.bibliouni.servicio,MaterialService,5,25,3,3,1,6,3,3,0,3
+BiblioUni,com.bibliouni.servicio,PrestamoService,5,69,0,6,0,19,1,8,1,5
+BiblioUni,com.bibliouni,BibliUniApplication,5,3,0,0,2,1,1,1,1,1

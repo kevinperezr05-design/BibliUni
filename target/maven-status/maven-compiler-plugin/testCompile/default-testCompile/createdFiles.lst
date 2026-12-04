@@ -1,0 +1,5 @@
+com\bibliouni\MaterialServiceTest.class
+com\bibliouni\servicio\MaterialServiceTest.class
+com\bibliouni\controlador\PrestamoControllerTest.class
+com\bibliouni\servicio\PrestamoServiceTest.class
+com\bibliouni\controlador\MaterialControllerTest.class

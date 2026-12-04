@@ -6,9 +6,9 @@
 - **Resultados generales:** La suite local y la verificación de cobertura pasaron en `BUILD SUCCESS`, y el workflow de CI en GitHub Actions finalizó en verde.
 
 ## 2. Estadísticas de pruebas
-- **Total de tests:** [Completa el número total ejecutado]
-- **Tests unitarios vs. API:** [Indica cuántos tests unitarios y cuántos tests/peticiones de API/contrato corriste]
-- **Tasa de éxito:** [Ejemplo: 100 % o el porcentaje exacto obtenido]
+- **Total de tests:** 18 pruebas ejecutadas
+- **Tests unitarios vs. API:** Tests unitarios en JUnit (`mvn clean verify`) y pruebas de API/endpoints en la colección `Bibliouni.postman_collection.json`
+- **Tasa de éxito:** 100 % de pruebas aprobadas, con `BUILD SUCCESS` en local y flujo de CI en verde en GitHub Actions
 
 ## 3. Cobertura de código (JaCoCo)
 - **Resumen general:** 68 % de instrucciones cubiertas (180 de 575 omitidas) y 48 % de ramas cubiertas.

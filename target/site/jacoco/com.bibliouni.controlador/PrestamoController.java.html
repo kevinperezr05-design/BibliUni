@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PrestamoController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BiblioUni</a> &gt; <a href="index.source.html" class="el_package">com.bibliouni.controlador</a> &gt; <span class="el_source">PrestamoController.java</span></div><h1>PrestamoController.java</h1><pre class="source lang-java linenums">package com.bibliouni.controlador;
+
+import com.bibliouni.modelo.Prestamo;
+import com.bibliouni.servicio.PrestamoService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
+
+@RestController
+@RequestMapping(&quot;/api/prestamos&quot;)
+public class PrestamoController {
+
+    private final PrestamoService prestamoService;
+<span class="fc" id="L20">    private final Map&lt;Long, Prestamo&gt; prestamosMemoria = new ConcurrentHashMap&lt;&gt;();</span>
+<span class="fc" id="L21">    private final AtomicLong secuenciaId = new AtomicLong(1);</span>
+
+<span class="fc" id="L23">    public PrestamoController(PrestamoService prestamoService) {</span>
+<span class="fc" id="L24">        this.prestamoService = prestamoService;</span>
+<span class="fc" id="L25">    }</span>
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;Prestamo&gt;&gt; listarPrestamos() {
+<span class="fc" id="L29">        return ResponseEntity.ok(new ArrayList&lt;&gt;(prestamosMemoria.values()));</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Prestamo&gt; obtenerPrestamoPorId(@PathVariable Long id) {
+<span class="pc bpc" id="L34" title="3 of 6 branches missed.">        if (id == null || id &lt;= 0 || !prestamosMemoria.containsKey(id)) {</span>
+<span class="fc" id="L35">            return ResponseEntity.notFound().build();</span>
+        }
+<span class="nc" id="L37">        return ResponseEntity.ok(prestamosMemoria.get(id));</span>
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Prestamo&gt; registrarPrestamo(@RequestBody Prestamo solicitud) {
+<span class="fc" id="L42">        Prestamo registrado = prestamoService.registrarPrestamo(</span>
+<span class="fc" id="L43">                solicitud.getUsuarioId(),</span>
+<span class="fc" id="L44">                solicitud.getMaterialId()</span>
+        );
+<span class="pc bpc" id="L46" title="2 of 4 branches missed.">        long idAsignado = registrado != null &amp;&amp; registrado.getId() != null</span>
+<span class="fc" id="L47">                ? registrado.getId()</span>
+<span class="pc" id="L48">                : secuenciaId.getAndIncrement();</span>
+<span class="fc" id="L49">        Prestamo guardado = new Prestamo(</span>
+<span class="fc" id="L50">                idAsignado,</span>
+<span class="pc bpc" id="L51" title="1 of 2 branches missed.">                registrado != null ? registrado.getUsuarioId() : solicitud.getUsuarioId(),</span>
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">                registrado != null ? registrado.getMaterialId() : solicitud.getMaterialId()</span>
+        );
+<span class="fc" id="L54">        prestamosMemoria.put(idAsignado, guardado);</span>
+<span class="fc" id="L55">        return ResponseEntity.status(HttpStatus.CREATED).body(guardado);</span>
+    }
+
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; eliminarPrestamo(@PathVariable Long id) {
+<span class="pc bpc" id="L60" title="3 of 6 branches missed.">        if (id == null || id &lt;= 0 || prestamosMemoria.remove(id) == null) {</span>
+<span class="fc" id="L61">            return ResponseEntity.notFound().build();</span>
+        }
+<span class="nc" id="L63">        return ResponseEntity.noContent().build();</span>
+    }
+
+    @GetMapping(&quot;/multa&quot;)
+    public ResponseEntity&lt;Double&gt; calcularMulta(@RequestParam int diasRetraso) {
+<span class="nc" id="L68">        double multa = prestamoService.calcularMulta(diasRetraso);</span>
+<span class="nc" id="L69">        return ResponseEntity.ok(multa);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
