@@ -4,7 +4,9 @@ import com.bibliouni.modelo.Material;
 import com.bibliouni.modelo.Prestamo;
 import com.bibliouni.repositorio.MaterialRepository;
 import com.bibliouni.repositorio.PrestamoRepository;
+import org.springframework.stereotype.Service;
 
+@Service
 public class PrestamoService {
 
     private static final double TARIFA_MULTA_POR_DIA = 2000.0;
@@ -25,13 +27,13 @@ public class PrestamoService {
         if (!material.isDisponible()) {
             throw new IllegalStateException("El material no está disponible");
         }
-        
-            validarLimitePrestamosActivos(usuarioId);
-        
+
+        validarLimitePrestamosActivos(usuarioId);
 
         Prestamo prestamo = new Prestamo(null, usuarioId, materialId);
         return prestamoRepository.save(prestamo);
     }
+
     private void validarLimitePrestamosActivos(Long usuarioId) {
         if (prestamoRepository.countByUsuarioId(usuarioId) >= LIMITE_PRESTAMOS_ACTIVOS) {
             throw new IllegalStateException("El usuario ha alcanzado el límite máximo de 3 préstamos activos");

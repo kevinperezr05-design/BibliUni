@@ -2,9 +2,11 @@ package com.bibliouni.servicio;
 
 import com.bibliouni.modelo.Material;
 import com.bibliouni.repositorio.MaterialRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.Optional;
 
+@Service
 public class MaterialService {
 
     private final MaterialRepository materialRepository;
